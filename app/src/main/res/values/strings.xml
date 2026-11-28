@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Lịch Việt</string>
+    <string name="w_clock">Đồng hồ Âm Dương</string>
+    <string name="w_weather">Thời tiết &amp; Châm ngôn</string>
+    <string name="w_month">Lịch tháng Âm Dương</string>
+    <string name="w_clock_desc">Giờ, ngày dương và ngày âm (2×1)</string>
+    <string name="w_weather_desc">Thời tiết hôm nay và một câu châm ngôn mỗi ngày (2×1)</string>
+    <string name="w_month_desc">Lịch cả tháng, ngày âm dưới ngày dương (2×2)</string>
+</resources>

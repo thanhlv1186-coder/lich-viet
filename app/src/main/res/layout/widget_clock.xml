@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/k_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="6dp">
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-light"
+        android:format12Hour="HH:mm"
+        android:format24Hour="HH:mm"
+        android:includeFontPadding="false"
+        android:textColor="#FFFFFF"
+        android:textSize="42sp" />
+
+    <TextView
+        android:id="@+id/k_solar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:maxLines="1"
+        android:text="Thứ Bảy, 28/11/2026"
+        android:textColor="#E6F2F4F8"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/k_lunar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:text="🌙 20/10 · Bính Ngọ"
+        android:textColor="#F2B84B"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+</LinearLayout>
