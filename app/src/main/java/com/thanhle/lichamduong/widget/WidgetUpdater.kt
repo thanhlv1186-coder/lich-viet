@@ -38,6 +38,15 @@ object WidgetUpdater {
     private val RED = 0xFFFF6B6B.toInt()
     private val GOLD = 0xFFF2B84B.toInt()
 
+    // ---------- Độ trong suốt nền widget ----------
+    /** % trong suốt: 0 = nền đặc, 100 = trong suốt hoàn toàn */
+    fun transparency(c: Context) = c.getSharedPreferences("widget", Context.MODE_PRIVATE).getInt("transparency", 8)
+
+    fun setTransparency(c: Context, pct: Int) =
+        c.getSharedPreferences("widget", Context.MODE_PRIVATE).edit().putInt("transparency", pct.coerceIn(0, 100)).apply()
+
+    fun bgAlpha(c: Context) = ((100 - transparency(c)) * 255 / 100).coerceIn(0, 255)
+
     fun updateAll(c: Context) {
         val m = AppWidgetManager.getInstance(c) ?: return
         val clock = m.getAppWidgetIds(ComponentName(c, ClockWidget::class.java))
@@ -84,6 +93,7 @@ object WidgetUpdater {
         val l = Lunar.toLunar(t)
         v.setTextViewText(R.id.k_solar, "${Lunar.weekday(t)}, %02d/%02d/%d".format(t.dayOfMonth, t.monthValue, t.year))
         v.setTextViewText(R.id.k_lunar, "🌙 ${l.day}/${l.month}${if (l.leap) "N" else ""} · ${Lunar.canChiYear(l.year)}")
+        v.setInt(R.id.k_bg, "setImageAlpha", bgAlpha(c))
         v.setOnClickPendingIntent(R.id.k_root, openApp(c))
         return v
     }
@@ -107,6 +117,7 @@ object WidgetUpdater {
             v.setTextViewText(R.id.t_place, "")
         }
         v.setTextViewText(R.id.t_quote, "“${Quotes.today()}”")
+        v.setInt(R.id.t_bg, "setImageAlpha", bgAlpha(c))
         v.setOnClickPendingIntent(R.id.t_root, openApp(c))
         return v
     }
@@ -162,6 +173,7 @@ object WidgetUpdater {
             v.setTextViewText(id, s)
             v.setInt(id, "setBackgroundResource", if (isToday) R.drawable.cell_today else 0)
         }
+        v.setInt(R.id.m_bg, "setImageAlpha", bgAlpha(c))
         v.setOnClickPendingIntent(R.id.m_prev, broadcast(c, ACTION_PREV, 1))
         v.setOnClickPendingIntent(R.id.m_next, broadcast(c, ACTION_NEXT, 2))
         v.setOnClickPendingIntent(R.id.m_title, broadcast(c, ACTION_TODAY, 3))

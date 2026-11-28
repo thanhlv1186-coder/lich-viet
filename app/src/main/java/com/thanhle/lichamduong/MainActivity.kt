@@ -26,6 +26,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.SeekBar
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -110,6 +111,7 @@ class MainActivity : Activity() {
             selected = LocalDate.now(); shownMonth = YearMonth.now(); renderCalendar(); renderDetail()
         }
         btnPlace.setOnClickListener { showPlaceDialog() }
+        setupTransparency()
 
         gesture = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
@@ -450,6 +452,47 @@ class MainActivity : Activity() {
                 refreshWeather(true)
             }
             .show()
+    }
+
+    // ================= ĐỘ TRONG SUỐT WIDGET =================
+    private fun setupTransparency() {
+        val seek = findViewById<SeekBar>(R.id.seekAlpha)
+        val tv = findViewById<TextView>(R.id.tvAlpha)
+        val preview = findViewById<ImageView>(R.id.ivPreviewBg)
+        fun show(p: Int) {
+            tv.text = "$p%"
+            preview.imageAlpha = ((100 - p) * 255 / 100).coerceIn(0, 255)
+        }
+        fun apply(p: Int) {
+            WidgetUpdater.setTransparency(this, p)
+            WidgetUpdater.updateAll(applicationContext)
+        }
+        val cur = WidgetUpdater.transparency(this)
+        seek.progress = cur
+        show(cur)
+        seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) {
+                show(p)
+                if (fromUser) apply(p)
+            }
+            override fun onStartTrackingTouch(sb: SeekBar) {}
+            override fun onStopTrackingTouch(sb: SeekBar) {}
+        })
+        // Nút chọn nhanh
+        val row = findViewById<LinearLayout>(R.id.presetRow)
+        listOf(0 to "Đặc", 30 to "30%", 60 to "60%", 100 to "Trong").forEach { (p, label) ->
+            val b = TextView(this)
+            b.text = label
+            b.gravity = Gravity.CENTER
+            b.textSize = 13f
+            b.setTextColor(getColor(R.color.text))
+            b.setBackgroundResource(R.drawable.pill_bg)
+            b.setPadding(0, dp(7), 0, dp(7))
+            b.setOnClickListener { seek.progress = p; show(p); apply(p) }
+            val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            lp.setMargins(dp(3), 0, dp(3), 0)
+            row.addView(b, lp)
+        }
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).roundToInt()
